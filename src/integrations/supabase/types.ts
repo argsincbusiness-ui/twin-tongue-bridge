@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           bank_account_holder?: string
           bank_account_number?: string
@@ -70,6 +71,7 @@ export type Database = {
           participant_a: string
           participant_b: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -94,6 +96,7 @@ export type Database = {
           id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -135,6 +138,7 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -176,6 +180,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -200,6 +205,7 @@ export type Database = {
           source_lang: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -238,6 +244,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           display_name: string
           id?: string
@@ -274,6 +281,7 @@ export type Database = {
           id: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -295,16 +303,17 @@ export type Database = {
           created_at: string
           id: string
           lyrics: string
-          settings: Json
+          settings: NonNullable<Json>
           storage_path: string
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           lyrics: string
-          settings?: Json
+          settings?: NonNullable<Json>
           storage_path: string
           title: string
           user_id: string
@@ -313,7 +322,7 @@ export type Database = {
           created_at?: string
           id?: string
           lyrics?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           storage_path?: string
           title?: string
           user_id?: string
@@ -326,6 +335,7 @@ export type Database = {
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           denial_message: string
           id?: number
@@ -348,6 +358,7 @@ export type Database = {
           tool: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           character_count: number
           created_at?: string
@@ -379,6 +390,7 @@ export type Database = {
           updated_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           plan?: string
           pro_expires_at?: string | null
@@ -408,6 +420,7 @@ export type Database = {
           translations: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           photos?: number
@@ -428,6 +441,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -452,6 +466,7 @@ export type Database = {
           tool: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds?: number | null
@@ -481,7 +496,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_stats: { Args: never; Returns: Json }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       attach_payment_proof: {
         Args: { _id: string; _path: string }
         Returns: undefined
@@ -512,7 +527,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      ensure_account: { Args: never; Returns: undefined }
+      ensure_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       has_active_access: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -527,7 +542,7 @@ export type Database = {
         Returns: boolean
       }
       list_direct_conversations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           last_message: string
@@ -548,7 +563,7 @@ export type Database = {
         Args: { _approve: boolean; _id: string }
         Returns: undefined
       }
-      sast_today: { Args: never; Returns: string }
+      sast_today: { Args: Record<PropertyKey, never>; Returns: string }
       send_direct_message: {
         Args: {
           _body: string
@@ -567,7 +582,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      usage_status: { Args: never; Returns: Json }
+      usage_status: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "user"
