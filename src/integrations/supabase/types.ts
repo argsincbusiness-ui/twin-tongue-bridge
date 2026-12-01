@@ -572,6 +572,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      start_direct_message: {
+        Args: { _body: string; _recipient_email: string }
+        Returns: undefined
+      }
       submit_payer_details: {
         Args: {
           _id: string

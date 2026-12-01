@@ -23,6 +23,7 @@ import { Route as UpgradeRouteImport } from './routes/upgrade'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
+import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
 import { Route as PaymentRefRouteImport } from './routes/payment.$ref'
 
 const IndexRoute = IndexRouteImport.update({
@@ -95,6 +96,11 @@ const ApiTtsRoute = ApiTtsRouteImport.update({
   path: '/api/tts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OauthConsentRoute = OauthConsentRouteImport.update({
+  id: '/oauth/consent',
+  path: '/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaymentRefRoute = PaymentRefRouteImport.update({
   id: '/payment/$ref',
   path: '/payment/$ref',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/videos': typeof VideosRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/payment/$ref': typeof PaymentRefRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/videos': typeof VideosRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/payment/$ref': typeof PaymentRefRoute
 }
 export interface FileRoutesById {
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/videos': typeof VideosRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/payment/$ref': typeof PaymentRefRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/api/transcribe'
     | '/api/tts'
+    | '/oauth/consent'
     | '/payment/$ref'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/api/transcribe'
     | '/api/tts'
+    | '/oauth/consent'
     | '/payment/$ref'
   id:
     | '__root__'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/api/transcribe'
     | '/api/tts'
+    | '/oauth/consent'
     | '/payment/$ref'
   fileRoutesById: FileRoutesById
 }
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   VideosRoute: typeof VideosRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
   ApiTtsRoute: typeof ApiTtsRoute
+  OauthConsentRoute: typeof OauthConsentRoute
   PaymentRefRoute: typeof PaymentRefRoute
 }
 
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTtsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oauth/consent': {
+      id: '/oauth/consent'
+      path: '/oauth/consent'
+      fullPath: '/oauth/consent'
+      preLoaderRoute: typeof OauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payment/$ref': {
       id: '/payment/$ref'
       path: '/payment/$ref'
@@ -350,6 +370,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
   ApiTtsRoute: ApiTtsRoute,
+  OauthConsentRoute: OauthConsentRoute,
   PaymentRefRoute: PaymentRefRoute,
 }
 export const routeTree = rootRouteImport
