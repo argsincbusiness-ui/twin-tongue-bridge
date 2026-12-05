@@ -22,3 +22,13 @@
 - [ ] Verify audible Live Interpreter exchanges and final usage (blocked: available test account is Free; sandbox microphone networking also times out)
 - [ ] Prepaid credit wallet: ledger, EFT top-ups (TymeBank, admin-verified), metering + refunds, Credits page, admin tools
 - [ ] Owner: set credit pack prices/credits and per-action rates, then publish packs (needs owner input)
+
+## Commercial production upgrade
+- [ ] Audit and close anonymous execution on public database functions; verify signed-in workflows remain intact
+- [ ] Centralize AI metering, abuse throttles, bounded inputs/durations, reservations and failure refunds without changing current Free/Pro entitlements or introducing unapproved credit rates
+- [ ] Add PayFast and PayPal sandbox checkout, verified notifications/capture, idempotency, subscription lifecycle and payment administration; keep live payments disabled until credentials and prices are approved
+- [ ] Improve password recovery, email verification, account/profile management and deletion requests (profile scope awaiting owner answer)
+- [ ] Complete privacy notice and draft Terms; publish only owner-confirmed contact/company details and flag legal review
+- [ ] Improve the existing marketing, registration and upgrade journeys without fake claims or unapproved prices
+- [ ] Expand admin reporting and management while preserving existing administrator checks
+- [ ] Verify desktop/mobile flows and record platform/browser limitations; production activation remains blocked on credentials, owner approvals and device checks
