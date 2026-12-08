@@ -1,53 +1,52 @@
-# Prepaid Credit Wallet (additive, Pro + EFT preserved)
+# Neural Duplex Lite production upgrade
 
-## What was found
-- Metered today (server-side, via `consume_usage`): text translation, photo translation, Learning Mode coach.
-- **Not metered today, but costs money on the server:** AI song generation, server voice playback (`/api/tts`, Gemini then AI Gateway), speech-to-text for Dubbing/Studio Coach (`/api/transcribe`), Live Interpreter (Pro/admin gated only, no time metering).
-- Conference room: Pro-only via database rules; its translations go through the same translate function, so they are already metered.
-- Browser-only speech recognition / device voices: free, will stay free.
+## Baseline and completed groundwork
+- Preserve the existing translation engine, accounts, rooms, Studio, Sing It, EFT, subscriptions and administrator tools; keep schema changes additive.
+- The existing Drizzle history is consistent (seven applied entries); `drizzle/schema.ts` stays as the generated blank placeholder.
+- Baseline automated checks passed: 107 tests across 12 files.
+- Applied an additive database permission fix: anonymous visitors can no longer execute public functions. Live verification returned 0 of 20 public functions executable by `anon`, while all 20 remain executable by `authenticated` and `service_role`.
 
-## Charging order (per action)
-1. Pro or admin: unlimited, as today (no wallet use).
-2. Free user: daily free allowance first (10 translations, 2 photos — unchanged).
-3. Then wallet credits at the action's rate.
-4. Otherwise blocked with a "Buy credits" button.
-Actions with no free allowance (songs, Live Interpreter, Learning Mode for Free users) use credits only. Learning Mode and rooms stay Pro-only unless you choose otherwise (see Questions).
+## 1. Close the remaining security findings
+- Restrict `is_pro`, `has_active_access`, `has_role` and `is_room_member` to the caller's own identity, with admin-only exceptions only where existing workflows require them; remove client execution from trigger-only helpers.
+- Replace six-character `Math.random()` conference codes with longer cryptographically random codes; continue accepting existing room codes.
+- Authenticate the Live Interpreter socket before accepting or allocating relay state; preserve `app.start` authorization, current Pro/admin access checks, immediate media cleanup, and stop active sessions promptly after suspension.
+- Validate language, style and format inputs against the app's supported values before they enter translation, coaching, speech, podcast, song or MCP prompts.
+- Replace long-lived payment-proof bearer links with an admin-checked read path or the shortest practical lifetime.
+- Add focused tests and re-run the database security scan/linter; retain any authenticated-only warnings required for existing, server-checked RPC workflows and explain them.
 
-## Database (one additive migration, no drops)
-- `credit_wallets` (user_id, balance >= 0 check, updated_at). Read own only; no client writes.
-- `credit_ledger` (immutable: id, user_id, delta, balance_after, kind: grant/purchase/consume/reserve/refund/adjust, action, ref unique-per-kind for idempotency, reason, actor_id, created_at). Read own (admins all); no UPDATE/DELETE policies at all.
-- `credit_reservations` (id, user_id, action, amount, status reserved/settled/refunded, expires_at) for long calls.
-- `credit_packs` (name, credits, price, published default false) and `credit_rates` (action, credits, enabled). Admin-managed; signed-in users read published packs and rates.
-- `payment_requests` gains `kind` ('subscription' default | 'credits') and `credit_pack_id`, `credits` — existing rows stay subscriptions.
-- Seed: draft packs (e.g. 100 / 500 / 1500 credits) with **no price, unpublished**; rates seeded as placeholders, disabled where unknown.
-- Functions (security definer, `FOR UPDATE` row lock on the wallet to stop double spending):
-  - `charge_action(_action, _units)` — replaces `consume_usage` internally: allowance -> wallet -> block. Keeps `consume_usage` working.
-  - `reserve_credits` / `settle_reservation` / `refund_reservation` (refund only once; stale reservations auto-refund).
-  - `create_credit_topup(_pack_id)` — only published packs; amount taken from the pack, never the browser.
-  - `review_payment` extended: credit top-ups grant credits once (ledger ref = payment id, unique), subscriptions unchanged.
-  - `admin_adjust_credits(_user, _delta, _reason)` — reason required, audited, cannot go negative.
-  - `wallet_status()` for the page; `admin_credit_stats()` for the dashboard.
+## 2. Add central AI usage and cost protection
+- Preserve the current Free allowance and Pro entitlements; meter every server AI operation (translation, photo, coach, songs, TTS, transcription, dubbing, podcast and Live Interpreter) in a private, immutable usage ledger.
+- Add atomic reservations, idempotency, settle/refund-on-failure behavior, request bounds, duration limits and server-side per-user abuse throttles; never rely on client counters.
+- Surface per-user/per-day usage and provider cost only when the provider supplies usable data; keep script contents out of logs.
+- Add configurable rates and wallet accounting without setting prices, deducting paid credits, or publishing credit packs until the owner approves the rate schedule.
 
-## Server changes
-- `enforceUsage` -> charge path; failed provider calls (Gemini/Gateway errors) refund the charge.
-- Add charging to songs, `/api/tts` (server voice), `/api/transcribe`, and Live Interpreter (reserve per minute, settle actual seconds on stop, refund unused).
-- Request size limits kept/added (10,000 chars text, photo size cap, audio length cap); per-user rate limit (e.g. max N billable calls/minute) inside the charge function; in-flight duplicate guard on the client.
-- Provider failures logged with action and status.
-- `src/lib/credits/` holds a gateway-agnostic `confirmTopup(paymentId)` server helper so a future Yoco webhook can call the same idempotent grant. No webhook is added now.
+## 3. Add sandbox payment providers and payment administration
+- Keep EFT operational and unchanged. Add PayFast checkout and ITN verification (signature, amount, reference, duplicate protection) and PayPal Orders creation/capture/refund verification, each using idempotent payment records.
+- Activate subscriptions only after verified provider notifications/captures; manage expiry and pending/successful/failed/cancelled/refunded states in the existing admin workflow.
+- Start in test/sandbox mode only; do not activate live payments or publish prices until merchant credentials and prices are explicitly approved.
+- PayPal's connector is listed, but no project connection is available and the current workspace role cannot open a connection card. PayFast has no App connector; credentials must be requested securely after callback infrastructure is ready.
 
-## Screens
-- New **Credits & Usage** page (from Account and the plan bar): balance, today's free allowance, costs per action, history, packs (shown "Coming soon" while unpublished), top-up via existing EFT page showing "Pending confirmation".
-- Plan bar: low-credit warning; blocked state with "Buy credits".
-- Admin: Credits tab — packs (draft/publish), rates, top-up approvals (in the existing payments list, labelled), user adjustments with reason, usage/cost dashboard.
+## 4. Improve accounts and customer protection
+- Add forgot/reset password, verification resend, clearer sign-in errors, secure logout/session expiry handling, account deletion requests and profile management without weakening email verification or administrator checks.
+- Profile scope is confirmed: reuse the existing email and display-name fields; add no new profile fields.
 
-## Tests
-Pure charge-decision logic in `src/lib/credits/` with tests for: allowance-then-wallet order, insufficient balance blocks, refund on failure, approval idempotency (same ref twice grants once), Pro/admin unchanged, Free limits unchanged. Plus live SQL checks against the database for row locking and user isolation (read-only checks on test accounts only — no real credits granted).
+## 5. Finish privacy/legal information and the existing website
+- Expand the Privacy notice and add a Terms page covering collection, AI providers, retention, transfers, rights, deletion, security, subscriptions, cancellation/refunds and privacy contact.
+- Do not invent company registration, address, Information Officer, contact or legal claims; publish only owner-confirmed details and mark drafts for South African legal review.
+- Improve the existing branded pages, mobile navigation, FAQ, registration and upgrade prompts without fake testimonials, unsupported claims or changed prices.
 
-## Not done without your confirmation
-- No prices published, no live payment, no production settings changed, no real credits granted.
-- Yoco automation stays blocked until `YOCO_SECRET_KEY` and a webhook signing secret exist.
+## 6. Expand the administrator control centre
+- Add secure reporting for users/subscriptions, payments/refunds, AI usage, configured credit balances/limits, provider status and audit events, with role checks and private rows.
+- Show estimated AI operating costs only where provider data is available; preserve the existing admin safeguards.
 
-## Questions (defaults used if you approve as-is)
-1. Should Free users be able to use Learning Mode and rooms by paying credits? Default: no, stay Pro-only.
-2. Should server voice playback (TTS) and speech-to-text cost credits for Free users? Default: yes, small rate, with a free daily allowance of 20 plays.
-3. Should Pro users ever spend credits (e.g. on songs, which are costly)? Default: no, Pro stays unlimited.
+## 7. Verification and release gates
+- Run relevant automated tests and let the project harness validate the production build after edits; exercise real signed-in flows, sandbox payment callbacks, duplicate notifications, Free/Pro limits and Admin readback.
+- Check desktop, tablet and phone layouts in browser previews; report speech-recognition/browser limitations and leave Android/iPhone physical-device checks as manual when unavailable.
+- Do not publish or call the app production-ready until credentials, owner approvals, payment sandbox tests, authentication, existing feature regression checks and device verification are complete.
+
+## Owner decisions and external blockers
+- Credit rates: awaiting the approved per-action schedule; no paid-credit charges until confirmed.
+- Privacy contact: awaiting the email or phone to list.
+- PayFast merchant ID/key: request only after callback setup, through secure secrets.
+- PayPal: a workspace admin must provide a connectable project connection before end-to-end payment tests.
+- Legal/company details and final legal review remain owner-confirmed; real-device checks require manual testing.
