@@ -308,9 +308,7 @@ function Translator({ isAdmin, userEmail }: { isAdmin: boolean; userEmail: strin
             <Sparkles className="h-5 w-5 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="font-display text-base font-semibold leading-tight">
-              Twin Tongue Bridge <span className="text-muted-foreground">Lite</span>
-            </h1>
+            <h1 className="font-display text-base font-semibold leading-tight">Twin Tongue Bridge</h1>
             <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
               Face-to-face interpreter
             </p>
