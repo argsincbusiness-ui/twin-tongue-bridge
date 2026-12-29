@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /admin
+Disallow: /profile
+Disallow: /room
+Disallow: /videos
+Disallow: /oauth/
+Disallow: /mcp
+Disallow: /api/
+
+Sitemap: https://twin-tongue-bridge.vercel.app/sitemap.xml
