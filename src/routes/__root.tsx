@@ -10,7 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportTwin Tongue BridgeError } from "../lib/lovable-error-reporting";
+import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -39,7 +39,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportTwin Tongue BridgeError(error, { boundary: "tanstack_root_error_component" });
+    reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "application-name", content: "Twin Tongue Bridge" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Twin Tongue Bridge" },
+      
       { name: "twitter:title", content: "Twin Tongue Bridge" },
       { name: "twitter:description", content: "AI-powered translation for conversations, photos and voiceovers across languages." },
     ],
