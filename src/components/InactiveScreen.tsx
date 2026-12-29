@@ -20,7 +20,7 @@ export function InactiveScreen({
           {trialExpired ? "Your free trial has ended" : "Subscription required"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Access to Neural Duplex is <strong>R100 / month</strong>. Once your payment
+          Access to Twin Tongue Bridge is <strong>R100 / month</strong>. Once your payment
           is received, an administrator will activate your account.
         </p>
 
