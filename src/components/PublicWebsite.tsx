@@ -43,7 +43,7 @@ export function PublicWebsite({ view = "home" }: { view?: View }) {
   return <div className="public-site min-h-screen bg-background text-foreground">
     <header className="site-header border-b border-border">
       <div className="site-container flex min-h-20 items-center justify-between gap-4">
-        <Link to="/" search={{}} className="flex items-center gap-3" aria-label="Twin Tongue Bridge home"><AudioLines className="h-8 w-8 text-primary" /><span className="font-display text-lg font-semibold">Twin Tongue Bridge <span className="font-normal text-muted-foreground">Lite</span></span></Link>
+        <Link to="/" search={{}} className="flex items-center gap-3" aria-label="Twin Tongue Bridge home"><AudioLines className="h-8 w-8 text-primary" /><span className="font-display text-lg font-semibold">Twin Tongue Bridge</span></Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           <Link to="/features" className={view === "features" ? "text-primary" : "text-muted-foreground hover:text-foreground"}>Features</Link>
           <Link to="/pricing" className={view === "pricing" ? "text-primary" : "text-muted-foreground hover:text-foreground"}>Plans</Link>
@@ -62,7 +62,7 @@ export function PublicWebsite({ view = "home" }: { view?: View }) {
           <div className="hero-shade absolute inset-0 -z-10" />
           <div className="site-container relative py-20 md:py-24">
             <p className="mb-6 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Different languages. Real connection.</p>
-            <h1 className="max-w-xl font-display text-5xl font-semibold leading-[1.08] md:text-6xl">Twin Tongue Bridge<br /><span className="text-primary">Lite.</span></h1>
+            <h1 className="max-w-xl font-display text-5xl font-semibold leading-[1.08] md:text-6xl">Twin Tongue Bridge</h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/85">A conversation shouldn’t stop at a language barrier. Speak, type, listen—and understand each other.</p>
             <div className="mt-8 flex flex-wrap gap-3"><OpenTool className="h-12 px-6">Start a conversation</OpenTool><Button asChild variant="outline" className="h-12 border-foreground/30 bg-background/30 px-6"><Link to="/features">Explore the features</Link></Button></div>
             <p className="mt-5 text-xs text-foreground/70">Free daily translations · No card required to get started</p>
