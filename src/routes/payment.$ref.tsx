@@ -10,9 +10,9 @@ import type { Tables } from "@/integrations/supabase/types";
 export const Route = createFileRoute("/payment/$ref")({
   head: () => ({
     meta: [
-      { title: "Payment confirmation — Neural Duplex Lite" },
-      { name: "description", content: "Your EFT payment confirmation and reference for Neural Duplex Lite Pro." },
-      { property: "og:title", content: "Payment confirmation — Neural Duplex Lite" },
+      { title: "Payment confirmation — Twin Tongue Bridge" },
+      { name: "description", content: "Your EFT payment confirmation and reference for Twin Tongue Bridge Pro." },
+      { property: "og:title", content: "Payment confirmation — Twin Tongue Bridge" },
       { property: "og:description", content: "Your EFT payment confirmation and reference." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -70,7 +70,7 @@ function ConfirmationPage() {
   }
 
   const msg = encodeURIComponent(
-    `Hi, I've paid for Neural Duplex Lite Pro.\nReference: ${p.ref}\nPlan: ${p.plan_months} month(s)\nAmount: R${p.paid_amount ?? p.amount}\nPaid on: ${p.paid_on ?? ""}\nName: ${p.payer_name ?? ""}\nEmail: ${user.email}\nI'm attaching my proof of payment.`,
+    `Hi, I've paid for Twin Tongue Bridge Pro.\nReference: ${p.ref}\nPlan: ${p.plan_months} month(s)\nAmount: R${p.paid_amount ?? p.amount}\nPaid on: ${p.paid_on ?? ""}\nName: ${p.payer_name ?? ""}\nEmail: ${user.email}\nI'm attaching my proof of payment.`,
   );
   const rows: [string, string][] = [
     ["Reference", p.ref],
