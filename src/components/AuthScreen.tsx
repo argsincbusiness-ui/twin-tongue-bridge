@@ -52,7 +52,7 @@ export function AuthScreen() {
           </div>
           <div>
             <h1 className="font-display text-base font-semibold leading-tight">
-              Neural Duplex <span className="text-muted-foreground">Lite</span>
+              Twin Tongue Bridge <span className="text-muted-foreground">Lite</span>
             </h1>
             <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
               {mode === "signup" ? "Create account" : "Sign in"}
