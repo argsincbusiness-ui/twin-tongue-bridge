@@ -19,7 +19,7 @@ const tools = [
 ];
 
 const faqs = [
-  ["What is Neural Duplex Lite?", "It is a browser-based AI interpreter for two-person conversations, with photo translation, multilingual conference rooms, language coaching, AI songs and an instrument studio in the same app."],
+  ["What is Twin Tongue Bridge?", "It is a browser-based AI interpreter for two-person conversations, with photo translation, multilingual conference rooms, language coaching, AI songs and an instrument studio in the same app."],
   ["Can I type instead of speaking?", "Yes. Duplex Talk and Face-to-face accept typed messages, and conference rooms support typed messages too. Translation accepts up to 10,000 characters per message. Sing It accepts up to 3,000 characters of text or lyrics."],
   ["Which languages can I use?", "Choose from the app’s language and regional-variant list, including English, isiZulu, Afrikaans, isiXhosa, French, Spanish and many more. Auto-detect is available for conversations. Speech recognition and voice availability vary by language, browser and device."],
   ["Is an internet connection required?", "Yes. Translation, photo processing, coaching and song generation need an internet connection. Microphone and camera access require your permission. The instrument studio makes sounds on your device, although some instrument samples need to download first."],
@@ -43,7 +43,7 @@ export function PublicWebsite({ view = "home" }: { view?: View }) {
   return <div className="public-site min-h-screen bg-background text-foreground">
     <header className="site-header border-b border-border">
       <div className="site-container flex min-h-20 items-center justify-between gap-4">
-        <Link to="/" search={{}} className="flex items-center gap-3" aria-label="Neural Duplex Lite home"><AudioLines className="h-8 w-8 text-primary" /><span className="font-display text-lg font-semibold">Neural Duplex <span className="font-normal text-muted-foreground">Lite</span></span></Link>
+        <Link to="/" search={{}} className="flex items-center gap-3" aria-label="Twin Tongue Bridge home"><AudioLines className="h-8 w-8 text-primary" /><span className="font-display text-lg font-semibold">Twin Tongue Bridge <span className="font-normal text-muted-foreground">Lite</span></span></Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           <Link to="/features" className={view === "features" ? "text-primary" : "text-muted-foreground hover:text-foreground"}>Features</Link>
           <Link to="/pricing" className={view === "pricing" ? "text-primary" : "text-muted-foreground hover:text-foreground"}>Plans</Link>
@@ -62,7 +62,7 @@ export function PublicWebsite({ view = "home" }: { view?: View }) {
           <div className="hero-shade absolute inset-0 -z-10" />
           <div className="site-container relative py-20 md:py-24">
             <p className="mb-6 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Different languages. Real connection.</p>
-            <h1 className="max-w-xl font-display text-5xl font-semibold leading-[1.08] md:text-6xl">Neural Duplex<br /><span className="text-primary">Lite.</span></h1>
+            <h1 className="max-w-xl font-display text-5xl font-semibold leading-[1.08] md:text-6xl">Twin Tongue Bridge<br /><span className="text-primary">Lite.</span></h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/85">A conversation shouldn’t stop at a language barrier. Speak, type, listen—and understand each other.</p>
             <div className="mt-8 flex flex-wrap gap-3"><OpenTool className="h-12 px-6">Start a conversation</OpenTool><Button asChild variant="outline" className="h-12 border-foreground/30 bg-background/30 px-6"><Link to="/features">Explore the features</Link></Button></div>
             <p className="mt-5 text-xs text-foreground/70">Free daily translations · No card required to get started</p>
@@ -80,7 +80,7 @@ export function PublicWebsite({ view = "home" }: { view?: View }) {
         {view === "faq" && <section className="site-container pb-20"><div className="max-w-3xl">{faqs.map(([q,a]) => <details key={q} className="group border-b border-border py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-medium">{q}<ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" /></summary><p className="mt-4 pr-7 text-sm leading-7 text-muted-foreground">{a}</p></details>)}</div></section>}
       </>}
     </main>
-    <footer className="border-t border-border"><div className="site-container flex flex-col justify-between gap-7 py-10 md:flex-row"><div><Link to="/" search={{}} className="flex items-center gap-2 font-display font-semibold"><AudioLines className="h-5 w-5 text-primary" />Neural Duplex Lite</Link><p className="mt-3 text-sm text-muted-foreground">Different languages. Shared understanding.</p></div><nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted-foreground"><Link to="/features">Features</Link><Link to="/pricing">Plans</Link><Link to="/faq">FAQ</Link><Link to="/privacy">Privacy</Link><Link to="/install">Install app</Link><Link to="/" search={{ open: true, mode: "duplex" }}>Open app</Link></nav></div><div className="site-container border-t border-border py-5 text-xs text-muted-foreground">Neural Duplex Lite · AI translations and songs may contain errors. Please verify important information.</div></footer>
+    <footer className="border-t border-border"><div className="site-container flex flex-col justify-between gap-7 py-10 md:flex-row"><div><Link to="/" search={{}} className="flex items-center gap-2 font-display font-semibold"><AudioLines className="h-5 w-5 text-primary" />Twin Tongue Bridge</Link><p className="mt-3 text-sm text-muted-foreground">Different languages. Shared understanding.</p></div><nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted-foreground"><Link to="/features">Features</Link><Link to="/pricing">Plans</Link><Link to="/faq">FAQ</Link><Link to="/privacy">Privacy</Link><Link to="/install">Install app</Link><Link to="/" search={{ open: true, mode: "duplex" }}>Open app</Link></nav></div><div className="site-container border-t border-border py-5 text-xs text-muted-foreground">Twin Tongue Bridge · AI translations and songs may contain errors. Please verify important information.</div></footer>
   </div>;
 }
 
