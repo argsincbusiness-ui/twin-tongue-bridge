@@ -3,11 +3,12 @@ import { PublicWebsite } from "@/components/PublicWebsite";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({ meta: [
-    { title: "Free & Pro Plans — Neural Duplex Lite" },
-    { name: "description", content: "Compare daily free translations with Pro unlimited translation, conference rooms and Learning Mode. Upgrade by direct EFT." },
-    { property: "og:title", content: "Free & Pro Plans — Neural Duplex Lite" },
-    { property: "og:description", content: "Start free, or choose a 1, 3 or 12 month Pro plan with direct EFT payment." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+    { title: "Pricing — Twin Tongue Bridge | Free & Pro Plans" },
+    { name: "description", content: "Compare Twin Tongue Bridge free and Pro plans for AI translation, multilingual conversations, photo translation and voiceover tools." },
+    { property: "og:title", content: "Pricing — Twin Tongue Bridge | Free & Pro Plans" },
+    { property: "og:description", content: "Compare Twin Tongue Bridge free and Pro plans for AI translation, multilingual conversations, photo translation and voiceover tools." },
+    { property: "og:type", content: "website" },
+      { name: "robots", content: "index, follow, max-image-preview:large" }, { name: "twitter:card", content: "summary_large_image" },
+  ], links: [{ rel: "canonical", href: "https://twin-tongue-bridge.vercel.app/pricing" }] }),
   component: () => <PublicWebsite view="pricing" />,
 });
