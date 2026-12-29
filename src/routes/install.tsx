@@ -3,21 +3,21 @@ import { useEffect, useState } from "react";
 import { Sparkles, ArrowLeft } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
-const PUBLISHED_URL = "https://voice-nexus-lite.lovable.app";
+const PUBLISHED_URL = "https://twin-tongue-bridge.vercel.app";
 
 export const Route = createFileRoute("/install")({
   head: () => ({
     meta: [
-      { title: "Install Neural Duplex AI Lite — Scan to install" },
+      { title: "Install Twin Tongue Bridge — Scan to install" },
       {
         name: "description",
         content:
-          "Scan the QR code with your phone camera to open and install Neural Duplex AI Lite.",
+          "Scan the QR code with your phone camera to open and install Twin Tongue Bridge.",
       },
-      { property: "og:title", content: "Install Neural Duplex AI Lite" },
+      { property: "og:title", content: "Install Twin Tongue Bridge" },
       {
         property: "og:description",
-        content: "Scan the QR code to install Neural Duplex on your phone.",
+        content: "Scan the QR code to install Twin Tongue Bridge on your phone.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -47,7 +47,7 @@ function InstallPage() {
           </div>
           <div>
             <h1 className="font-display text-xl font-semibold">
-              Neural Duplex <span className="text-muted-foreground">Lite</span>
+              Twin Tongue Bridge
             </h1>
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
               Install on your phone

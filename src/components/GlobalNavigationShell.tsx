@@ -119,7 +119,7 @@ export function GlobalNavigationShell({
             <Sparkles className="h-4 w-4 text-primary-foreground" />
           </div>
           <span className="font-display text-sm font-semibold leading-tight">
-            Neural Duplex <span className="text-muted-foreground">Lite</span>
+            Twin Tongue Bridge
           </span>
         </div>
         <nav className="flex flex-1 flex-col gap-1 px-2 py-2">

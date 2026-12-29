@@ -3,11 +3,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy (POPIA) — Neural Duplex Lite" },
-      { name: "description", content: "How Neural Duplex Lite handles your voice, photos and personal information under POPIA." },
-      { property: "og:title", content: "Privacy (POPIA) — Neural Duplex Lite" },
-      { property: "og:description", content: "How we process voice and photos to translate, and what we keep." },
+      { title: "Privacy & POPIA — Twin Tongue Bridge" },
+      { name: "description", content: "Read how Twin Tongue Bridge handles voice, photos, account details and personal information under South Africa's POPIA." },
+      { property: "og:title", content: "Privacy & POPIA — Twin Tongue Bridge" },
+      { property: "og:description", content: "Read how Twin Tongue Bridge handles voice, photos, account details and personal information under South Africa's POPIA." },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
@@ -20,7 +21,7 @@ function PrivacyPage() {
       <article className="mx-auto max-w-2xl space-y-4 text-sm leading-relaxed text-foreground/85">
         <Link to="/" className="text-xs text-muted-foreground">← Back</Link>
         <h1 className="font-display text-2xl font-semibold text-foreground">Privacy notice (POPIA)</h1>
-        <p>Neural Duplex Lite respects your privacy and processes personal information in line with the Protection of Personal Information Act (POPIA).</p>
+        <p>Twin Tongue Bridge respects your privacy and processes personal information in line with the Protection of Personal Information Act (POPIA).</p>
         <h2 className="font-semibold text-foreground">Voice and photos</h2>
         <p>Your voice and photos are processed only to transcribe and translate them. They are sent securely to our AI translation provider and are not stored by us beyond what is needed to deliver the translation.</p>
         <h2 className="font-semibold text-foreground">What we keep</h2>

@@ -44,20 +44,23 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Neural Duplex AI Lite — Real-time face-to-face interpreter" },
+      { title: "Twin Tongue Bridge — Real-time face-to-face interpreter" },
       {
         name: "description",
         content:
-          "Two-person AI interpreter for face-to-face conversations. Auto-detects, translates and speaks — hands-free.",
+          "Twin Tongue Bridge breaks language barriers with AI translation, face-to-face conversations, photo translation, voiceovers and multilingual video dubbing.",
       },
-      { property: "og:title", content: "Neural Duplex AI Lite" },
+      { property: "og:title", content: "Twin Tongue Bridge" },
       {
         property: "og:description",
         content: "Real-time AI interpreter for face-to-face conversations.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Twin Tongue Bridge" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://twin-tongue-bridge.vercel.app/" }],
   }),
   component: Page,
 });
@@ -305,9 +308,7 @@ function Translator({ isAdmin, userEmail }: { isAdmin: boolean; userEmail: strin
             <Sparkles className="h-5 w-5 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="font-display text-base font-semibold leading-tight">
-              Neural Duplex <span className="text-muted-foreground">Lite</span>
-            </h1>
+            <h1 className="font-display text-base font-semibold leading-tight">Twin Tongue Bridge</h1>
             <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
               Face-to-face interpreter
             </p>

@@ -1,7 +1,7 @@
 {
-  "name": "Neural Duplex AI Lite",
-  "short_name": "Neural Duplex",
-  "description": "Real-time AI interpreter for face-to-face conversations.",
+  "name": "Twin Tongue Bridge",
+  "short_name": "Twin Tongue",
+  "description": "AI-powered translation, multilingual conversations, photo translation and voiceovers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

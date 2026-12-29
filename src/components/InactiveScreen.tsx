@@ -20,8 +20,7 @@ export function InactiveScreen({
           {trialExpired ? "Your free trial has ended" : "Subscription required"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Access to Neural Duplex is <strong>R100 / month</strong>. Once your payment
-          is received, an administrator will activate your account.
+          Twin Tongue Bridge Pro starts at <strong>R99 / month</strong>. Choose a plan and pay by EFT; Pro access is activated after payment verification.
         </p>
 
         <div className="mt-4 rounded-lg border border-border bg-secondary/40 p-3 text-left text-xs text-muted-foreground">
@@ -45,7 +44,7 @@ export function InactiveScreen({
           .
         </p>
 
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-6 flex flex-col gap-2">\n          <Link to="/upgrade" className="rounded-lg bg-primary px-3 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">View Pro plans & pay by EFT</Link>
           <button
             onClick={() => signOut()}
             className="rounded-lg border border-border bg-secondary/60 px-3 py-2 text-sm font-medium hover:bg-secondary"

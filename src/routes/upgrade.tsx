@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/upgrade")({
   head: () => ({
     meta: [
-      { title: "Upgrade to Pro — Neural Duplex Lite" },
+      { title: "Upgrade to Pro — Twin Tongue Bridge" },
       { name: "description", content: "Unlimited translations, photo translation, conference rooms and Learning Mode. Pay by EFT." },
-      { property: "og:title", content: "Upgrade to Pro — Neural Duplex Lite" },
+      { property: "og:title", content: "Upgrade to Pro — Twin Tongue Bridge" },
       { property: "og:description", content: "Unlimited translations, rooms and Learning Mode. Pay by EFT." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

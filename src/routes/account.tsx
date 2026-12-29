@@ -8,9 +8,9 @@ import { AuthScreen } from "@/components/AuthScreen";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My account — Neural Duplex Lite" },
+      { title: "My account — Twin Tongue Bridge" },
       { name: "description", content: "Your plan, Pro expiry date, usage and payment history." },
-      { property: "og:title", content: "My account — Neural Duplex Lite" },
+      { property: "og:title", content: "My account — Twin Tongue Bridge" },
       { property: "og:description", content: "Your plan, Pro expiry date, usage and payments." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
