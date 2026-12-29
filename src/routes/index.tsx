@@ -309,7 +309,7 @@ function Translator({ isAdmin, userEmail }: { isAdmin: boolean; userEmail: strin
           </div>
           <div>
             <h1 className="font-display text-base font-semibold leading-tight">
-              Neural Duplex <span className="text-muted-foreground">Lite</span>
+              Twin Tongue Bridge <span className="text-muted-foreground">Lite</span>
             </h1>
             <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
               Face-to-face interpreter
